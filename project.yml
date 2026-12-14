@@ -1,0 +1,25 @@
+name: SilentCamera
+options:
+  bundleIdPrefix: com.tafin
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  SilentCamera:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tafin.silentcamera
+        PRODUCT_NAME: SilentCamera
+        INFOPLIST_KEY_CFBundleDisplayName: 無音カメラ
+        INFOPLIST_KEY_NSCameraUsageDescription: "無音で写真撮影を行うためにカメラを使用します。"
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "撮影した写真を写真アプリに自動保存するために使用します。"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
