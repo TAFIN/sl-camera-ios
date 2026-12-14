@@ -65,9 +65,9 @@ final class CameraManager: NSObject, ObservableObject, AVCaptureVideoDataOutputS
         }
         self.videoDevice = device
 
-        if (device.deviceType == .builtInTripleCamera || device.deviceType == .builtInDualWideCamera),
-           let switchOver = device.virtualDeviceSwitchOverVideoFactors.first {
-            let base = CGFloat(truncating: switchOver)
+        let hasUltraWide = device.constituentDevices.contains { $0.deviceType == .builtInUltraWideCamera }
+        if hasUltraWide {
+            let base: CGFloat = 2.0
             self.baseZoomFactor = base
             let minZ = max(0.5, device.minAvailableVideoZoomFactor / base)
             let maxZ = min(5.0, device.maxAvailableVideoZoomFactor / base)
